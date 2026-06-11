@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+  <AddIn Type="Application">
+    <Name>RebarDim</Name>
+    <Assembly>RebarDim\RebarDim.dll</Assembly>
+    <AddInId>E45667F9-7335-46CD-A9E7-8BBDB8AA7C59</AddInId>
+    <FullClassName>RebarDim.Application</FullClassName>
+    <VendorId>Development</VendorId>
+    <VendorDescription></VendorDescription>
+  </AddIn>
+</RevitAddIns>

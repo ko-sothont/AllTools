@@ -1,0 +1,14 @@
+<RevitAddIns>
+    <AddIn Type="Application">
+        <Name>BIMSyncProViewCopy</Name>
+        <Assembly>BIMSyncProViewCopy\BIMSyncProViewCopy.dll</Assembly>
+        <AddInId>B862FB42-BE70-4B0C-8763-170739933EEE</AddInId>
+        <FullClassName>BIMSyncProViewCopy.Application</FullClassName>
+        <VendorId>Development</VendorId>
+        <VendorDescription></VendorDescription>
+    </AddIn>
+    <ManifestSettings>
+        <UseRevitContext>False</UseRevitContext>
+        <ContextName>BIMSyncProViewCopy</ContextName>
+    </ManifestSettings>
+</RevitAddIns>

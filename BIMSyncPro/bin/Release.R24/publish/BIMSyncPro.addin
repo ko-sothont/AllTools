@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+  <AddIn Type="Application">
+    <Name>BIMSyncPro</Name>
+    <Assembly>BIMSyncPro\BIMSyncPro.dll</Assembly>
+    <AddInId>1EFB5F17-5ACA-4CB2-985C-38E2491DCF74</AddInId>
+    <FullClassName>BIMSyncPro.Application</FullClassName>
+    <VendorId>Development</VendorId>
+    <VendorDescription></VendorDescription>
+  </AddIn>
+</RevitAddIns>

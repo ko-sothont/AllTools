@@ -1,0 +1,14 @@
+<RevitAddIns>
+    <AddIn Type="Application">
+        <Name>TopoPointCopier</Name>
+        <Assembly>TopoPointCopier\TopoPointCopier.dll</Assembly>
+        <AddInId>45215665-A5DD-4CD3-9401-E3853C93F5E1</AddInId>
+        <FullClassName>TopoPointCopier.Application</FullClassName>
+        <VendorId>Development</VendorId>
+        <VendorDescription></VendorDescription>
+    </AddIn>
+    <ManifestSettings>
+        <UseRevitContext>False</UseRevitContext>
+        <ContextName>TopoPointCopier</ContextName>
+    </ManifestSettings>
+</RevitAddIns>

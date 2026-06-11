@@ -1,0 +1,46 @@
+﻿<Window x:Class="BIMSyncPro.Views.CompareWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="So Sánh View Template" Height="450" Width="700"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <ResourceDictionary Source="Styles/Theme.xaml"/>
+    </Window.Resources>
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Cảnh báo: Có sự khác biệt Template giữa 2 File Revit!" 
+                   Foreground="Red" FontWeight="Bold" Margin="0,0,0,10"/>
+
+        <DataGrid Grid.Row="1" ItemsSource="{Binding TemplateDifferences}" AutoGenerateColumns="False" CanUserAddRows="False">
+            <DataGrid.Columns>
+                <DataGridCheckBoxColumn Header="Chọn" Binding="{Binding IsSelected}" Width="50"/>
+                <DataGridTextColumn Header="Tên Template" Binding="{Binding TemplateName}" Width="150" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Chi tiết khác biệt" Binding="{Binding DifferenceDetails}" Width="*" IsReadOnly="True"/>
+
+                <DataGridTemplateColumn Header="Hành động xử lý" Width="120">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <ComboBox SelectedItem="{Binding SelectedAction, UpdateSourceTrigger=PropertyChanged}">
+                                <System:String xmlns:System="clr-namespace:System;assembly=mscorlib">Overwrite</System:String>
+                                <System:String xmlns:System="clr-namespace:System;assembly=mscorlib">Skip</System:String>
+                                <System:String xmlns:System="clr-namespace:System;assembly=mscorlib">Rename</System:String>
+                            </ComboBox>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Button Grid.Row="2" Content="Xác nhận Đồng bộ" 
+                Command="{Binding ExecuteSyncCommand}" 
+                CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
+                Style="{StaticResource PrimaryButton}" Margin="0,15,0,0" HorizontalAlignment="Right"/>
+    </Grid>
+</Window>

@@ -1,0 +1,14 @@
+<RevitAddIns>
+    <AddIn Type="Application">
+        <Name>RebarSplitter</Name>
+        <Assembly>RebarSplitter\RebarSplitter.dll</Assembly>
+        <AddInId>1608A73B-A703-465C-9BB9-A64B4B1C22A4</AddInId>
+        <FullClassName>RebarSplitter.Application</FullClassName>
+        <VendorId>Development</VendorId>
+        <VendorDescription></VendorDescription>
+    </AddIn>
+    <ManifestSettings>
+        <UseRevitContext>False</UseRevitContext>
+        <ContextName>RebarSplitter</ContextName>
+    </ManifestSettings>
+</RevitAddIns>

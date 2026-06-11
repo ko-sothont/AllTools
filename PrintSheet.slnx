@@ -1,0 +1,31 @@
+<Solution>
+  <Configurations>
+    <BuildType Name="Debug.R23" />
+    <BuildType Name="Debug.R24" />
+    <BuildType Name="Debug.R25" />
+    <BuildType Name="Debug.R26" />
+    <BuildType Name="Debug.R27" />
+    <BuildType Name="Release.R23" />
+    <BuildType Name="Release.R24" />
+    <BuildType Name="Release.R25" />
+    <BuildType Name="Release.R26" />
+    <BuildType Name="Release.R27" />
+  </Configurations>
+  <Project Path="AutoRebarDetailing/AutoRebarDetailing.csproj" Id="100a3289-24d7-403c-adae-bb9cdbd362f9" />
+  <Project Path="BIMFilterSyncService/BIMFilterSyncService.csproj" Id="b9683218-1271-4006-9a5f-a3059720a933" />
+  <Project Path="BIMLegendCopier/BIMLegendCopier.csproj" Id="492ddd78-9c4f-440d-a149-622a373d7080" />
+  <Project Path="BIMSheetBuilder/BIMSheetBuilder.csproj" Id="255de4c2-7cbc-4402-8707-4ea6813991b6" />
+  <Project Path="BIMSheetResequencer/BIMSheetResequencer.csproj" Id="6c2a5f2d-71ed-49ca-9a13-dfb590ba28ac" />
+  <Project Path="BIMSyncPro/BIMSyncPro.csproj" Id="9a36b13e-8072-4f86-bd4a-894da100789f" />
+  <Project Path="BIMSyncProSheetCopySheet/BIMSyncProSheetCopy.csproj" Id="97ab69cf-5994-479c-b82d-17ef05641483" />
+  <Project Path="BIMSyncProViewCopy/BIMSyncProViewCopy.csproj" Id="4d40bb3f-e782-4a3b-95d0-39158ff2b663" />
+  <Project Path="BIMTreeManager/BIMTreeManager.csproj" Id="ba7ba7b6-efb0-4bf6-a827-2982580ab604" />
+  <Project Path="BIMViewClassifier/BIMViewClassifier.csproj" Id="d52baded-1560-4390-8a63-9bd8dc360469" />
+  <Project Path="PrintSheet/PrintSheet.csproj" />
+  <Project Path="RebarDim/RebarDim.csproj" Id="b5ce7e1b-1e6a-4e27-83ab-700ebbecbfaf" />
+  <Project Path="RebarSplitter/RebarSplitter.csproj" Id="70c42da1-59f1-4bb1-9075-ee4058de4584" />
+  <Project Path="SteelVisibility/SteelVisibility.csproj" Id="61559822-0cdb-47d4-a1b8-136176b495d5" />
+  <Project Path="TopoPointCopier/TopoPointCopier.csproj" Id="c222ce33-ad2e-49d4-98ee-62a7f5b658da" />
+  <Project Path="TypeDistributor/TypeDistributor.csproj" Id="ea69c06e-340a-4587-99c7-0767f4d62ba2" />
+  <Project Path="ViewStateCopier/ViewStateCopier.csproj" Id="a3916a88-057d-4579-a768-bef381dccdca" />
+</Solution>

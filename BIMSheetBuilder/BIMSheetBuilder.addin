@@ -1,0 +1,14 @@
+<RevitAddIns>
+    <AddIn Type="Application">
+        <Name>BIMSheetBuilder</Name>
+        <Assembly>BIMSheetBuilder\BIMSheetBuilder.dll</Assembly>
+        <AddInId>19023284-DC64-49F6-96AA-C0C74192AF86</AddInId>
+        <FullClassName>BIMSheetBuilder.Application</FullClassName>
+        <VendorId>Development</VendorId>
+        <VendorDescription></VendorDescription>
+    </AddIn>
+    <ManifestSettings>
+        <UseRevitContext>False</UseRevitContext>
+        <ContextName>BIMSheetBuilder</ContextName>
+    </ManifestSettings>
+</RevitAddIns>

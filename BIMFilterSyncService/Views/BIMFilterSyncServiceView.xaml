@@ -1,0 +1,128 @@
+<Window x:Class="BIMFilterSyncService.Views.BIMFilterSyncServiceView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="BIMSync Pro - Sao chép View Filters" Height="650" Width="1050"
+        WindowStartupLocation="CenterScreen" Background="#F8FAFC"
+        FontFamily="Segoe UI">
+
+    <Window.Resources>
+        <Style TargetType="GroupBox">
+            <Setter Property="BorderBrush" Value="#E2E8F0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="#0F172A"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,20">
+            <StackPanel Orientation="Vertical" HorizontalAlignment="Left">
+                <TextBlock Text="ĐỒNG BỘ VIEW FILTERS" FontSize="22" FontWeight="Bold" Foreground="#004E8C"/>
+                <TextBlock Text="So sánh và đồng bộ các View Filter từ dự án chuẩn sang dự án hiện tại." Foreground="#64748B" FontSize="13" Margin="0,4,0,0"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,5,0,0">
+                <TextBlock Text="Chế độ Sync:" FontWeight="SemiBold" Margin="0,0,10,0" VerticalAlignment="Center" Foreground="#334155"/>
+
+                <ComboBox Width="130" Padding="8,4" 
+                          ItemsSource="{Binding AvailableModes}" 
+                          SelectedItem="{Binding CurrentMode}" 
+                          BorderBrush="#CBD5E1"/>
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="1" Margin="0,0,0,15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="6.5*"/>
+                <ColumnDefinition Width="20"/>
+                <ColumnDefinition Width="3.5*"/>
+            </Grid.ColumnDefinitions>
+
+            <GroupBox Grid.Column="0" Header="Danh sách Filters" Padding="5">
+                <Border Background="White" BorderThickness="0" CornerRadius="4">
+                    <DataGrid ItemsSource="{Binding DiffResults}" SelectedItem="{Binding SelectedDiffResult}" 
+                              AutoGenerateColumns="False" CanUserAddRows="False" 
+                              HeadersVisibility="Column" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#F1F5F9"
+                              RowHeaderWidth="0" Background="Transparent" BorderThickness="0" RowHeight="32">
+
+                        <DataGrid.Resources>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="Background" Value="#F8FAFC"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                                <Setter Property="Padding" Value="10,6"/>
+                                <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                                <Setter Property="BorderBrush" Value="#E2E8F0"/>
+                            </Style>
+                        </DataGrid.Resources>
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header=" Tên Filter" Binding="{Binding Source.Name}" Width="2.5*" IsReadOnly="True">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="VerticalAlignment" Value="Center"/>
+                                        <Setter Property="Padding" Value="10,0,0,0"/>
+                                        <Setter Property="FontWeight" Value="SemiBold"/>
+                                        <Setter Property="Foreground" Value="#1E293B"/>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="Trạng thái" Binding="{Binding Status}" Width="1*" IsReadOnly="True">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="VerticalAlignment" Value="Center"/>
+                                        <Setter Property="Foreground" Value="#64748B"/>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTemplateColumn Header="Hành động" Width="1.5*">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <ComboBox ItemsSource="{Binding DataContext.AvailableActions, RelativeSource={RelativeSource AncestorType=Window}}" 
+                                                  SelectedItem="{Binding SelectedAction, UpdateSourceTrigger=PropertyChanged}" 
+                                                  Margin="5,3" Padding="8,2" BorderBrush="#CBD5E1"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Border>
+            </GroupBox>
+
+            <GroupBox Grid.Column="2" Header="Chi tiết khác biệt (Diff)" Padding="10">
+                <Border Background="White" BorderThickness="0" CornerRadius="4">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <TextBlock Text="{Binding SelectedDiffResult.RulesDiffText}" 
+                                   TextWrapping="Wrap" FontFamily="Consolas" FontSize="13" 
+                                   Foreground="#334155" LineHeight="20"/>
+                    </ScrollViewer>
+                </Border>
+            </GroupBox>
+        </Grid>
+
+        <Grid Grid.Row="2">
+            <TextBlock VerticalAlignment="Center" Foreground="#64748B">
+                <Run Text="Trạng thái: " FontWeight="SemiBold"/>
+                <Run Text="{Binding DiffResults.Count, Mode=OneWay, StringFormat='Đã tải {0} filters từ dự án chuẩn.'}"/>
+            </TextBlock>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Hủy bỏ" IsCancel="True" Width="100" Height="36" Margin="0,0,10,0" Background="White" BorderBrush="#CBD5E1" Foreground="#475569" FontWeight="SemiBold"/>
+
+                <Button Content="Apply Selected" Command="{Binding ApplySelectedCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
+                        Width="130" Height="36" Margin="0,0,10,0" Background="#F1F5F9" BorderBrush="#CBD5E1" Foreground="#0F172A" FontWeight="Bold"/>
+
+                <Button Content="Tiến hành Sync" Command="{Binding ApplyAllCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
+                        Width="140" Height="36" Background="#004E8C" Foreground="White" FontWeight="Bold" BorderThickness="0"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

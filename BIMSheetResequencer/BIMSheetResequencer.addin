@@ -1,0 +1,14 @@
+<RevitAddIns>
+    <AddIn Type="Application">
+        <Name>BIMSheetResequencer</Name>
+        <Assembly>BIMSheetResequencer\BIMSheetResequencer.dll</Assembly>
+        <AddInId>C7970C0B-349B-4C83-BCFD-85253911A289</AddInId>
+        <FullClassName>BIMSheetResequencer.Application</FullClassName>
+        <VendorId>Development</VendorId>
+        <VendorDescription></VendorDescription>
+    </AddIn>
+    <ManifestSettings>
+        <UseRevitContext>False</UseRevitContext>
+        <ContextName>BIMSheetResequencer</ContextName>
+    </ManifestSettings>
+</RevitAddIns>

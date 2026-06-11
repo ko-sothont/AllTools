@@ -1,0 +1,647 @@
+<Window x:Class="PrintSheet.Views.PrintSheetView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:viewmodels="clr-namespace:PrintSheet.ViewModels"
+        mc:Ignorable="d"
+        x:Name="ThisWindow"
+        Title="DiRoots ProSheets - KO-SO Auto Tools" Height="900" Width="1200" 
+        WindowStartupLocation="CenterScreen" Background="#F8FAFC"
+        FontFamily="Segoe UI">
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="Slate50" Color="#F8FAFC"/>
+        <SolidColorBrush x:Key="Slate100" Color="#F1F5F9"/>
+        <SolidColorBrush x:Key="Slate200" Color="#E2E8F0"/>
+        <SolidColorBrush x:Key="Slate300" Color="#CBD5E1"/>
+        <SolidColorBrush x:Key="Slate400" Color="#94A3B8"/>
+        <SolidColorBrush x:Key="Slate500" Color="#64748B"/>
+        <SolidColorBrush x:Key="Slate600" Color="#475569"/>
+        <SolidColorBrush x:Key="Slate700" Color="#334155"/>
+        <SolidColorBrush x:Key="Slate800" Color="#1E293B"/>
+        <SolidColorBrush x:Key="Slate900" Color="#0F172A"/>
+
+        <SolidColorBrush x:Key="Blue50" Color="#EFF6FF"/>
+        <SolidColorBrush x:Key="Blue100" Color="#DBEAFE"/>
+        <SolidColorBrush x:Key="Blue200" Color="#BFDBFE"/>
+        <SolidColorBrush x:Key="Blue500" Color="#3B82F6"/>
+        <SolidColorBrush x:Key="Blue600" Color="#2563EB"/>
+        <SolidColorBrush x:Key="Blue700" Color="#1D4ED8"/>
+        <SolidColorBrush x:Key="Blue900" Color="#1E3A8A"/>
+
+        <SolidColorBrush x:Key="Emerald50" Color="#ECFDF5"/>
+        <SolidColorBrush x:Key="Emerald500" Color="#10B981"/>
+
+        <Geometry x:Key="SearchIcon">M11 19C15.4183 19 19 15.4183 19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19Z M21 21L16.65 16.65</Geometry>
+        <Geometry x:Key="FolderIcon">M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z</Geometry>
+        <Geometry x:Key="DownloadIcon">M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4 M7 10l5 5 5-5 M12 15V3</Geometry>
+        <Geometry x:Key="CheckCircleIcon">M22 11.08V12a10 10 0 1 1-5.93-9.14 M22 4L12 14.01l-3-3</Geometry>
+
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource Slate900}"/>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Slate200}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Style.Resources>
+                <Style TargetType="Border">
+                    <Setter Property="CornerRadius" Value="8"/>
+                </Style>
+            </Style.Resources>
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Background" Value="{StaticResource Slate50}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Slate200}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="Foreground" Value="{StaticResource Slate600}"/>
+        </Style>
+
+        <Style TargetType="CheckBox">
+            <Setter Property="Foreground" Value="{StaticResource Slate600}"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="TopNavTabStyle" TargetType="ListBoxItem">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource Slate400}"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="24,16"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="Transparent" BorderThickness="0,0,0,2" Margin="0,0,4,0">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="{StaticResource Slate50}"/>
+                                <Setter Property="Foreground" Value="{StaticResource Slate600}"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#1AEFF6FF"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Blue600}"/>
+                                <Setter Property="Foreground" Value="{StaticResource Blue600}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="RoundedButtonStyle" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.9"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="border" Property="Opacity" Value="0.4"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="DataGrid">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="RowBackground" Value="White"/>
+            <Setter Property="AlternatingRowBackground" Value="White"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="{StaticResource Slate100}"/>
+            <Setter Property="VerticalGridLinesBrush" Value="Transparent"/>
+            <Setter Property="RowHeight" Value="48"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+        </Style>
+
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="{StaticResource Slate50}"/>
+            <Setter Property="Foreground" Value="{StaticResource Slate500}"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Padding" Value="16,12"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Slate200}"/>
+        </Style>
+
+        <Style TargetType="GroupBox">
+            <Setter Property="BorderBrush" Value="{StaticResource Slate200}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Margin" Value="12"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="GroupBox">
+                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="12" Padding="20">
+                            <StackPanel>
+                                <ContentPresenter ContentSource="Header" Margin="0,0,0,16"/>
+                                <ContentPresenter/>
+                            </StackPanel>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="FormatCheckboxStyle" TargetType="CheckBox">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <Border x:Name="border" BorderBrush="{StaticResource Slate200}" BorderThickness="1" CornerRadius="8" Padding="12" Background="White" Margin="6">
+                            <StackPanel HorizontalAlignment="Center">
+                                <Border x:Name="dotBorder" Width="16" Height="16" CornerRadius="8" BorderBrush="{StaticResource Slate300}" BorderThickness="1" Background="White" Margin="0,0,0,8" HorizontalAlignment="Center">
+                                    <Ellipse x:Name="innerDot" Width="6" Height="6" Fill="White" Visibility="Collapsed"/>
+                                </Border>
+                                <TextBlock Text="{TemplateBinding Content}" FontSize="12" FontWeight="Bold" Foreground="{StaticResource Slate600}" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Blue50}"/>
+                                <Setter TargetName="border" Property="Background" Value="{StaticResource Blue50}"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="dotBorder" Property="Background" Value="{StaticResource Blue600}"/>
+                                <Setter TargetName="dotBorder" Property="BorderBrush" Value="{StaticResource Blue600}"/>
+                                <Setter TargetName="innerDot" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="64"/>
+            <RowDefinition Height="56"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="80"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="White" BorderBrush="{StaticResource Slate200}" BorderThickness="0,0,0,1" Padding="24,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Width="80" Height="40" CornerRadius="12" Margin="0,0,16,0">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#005088" Offset="0"/>
+                                <GradientStop Color="#005088" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <Border.Effect>
+                            <DropShadowEffect Color="#005088"  BlurRadius="12" Opacity="0.4" ShadowDepth="4"/>
+                        </Border.Effect>
+                        <TextBlock Text="KO-SO" Foreground="White" FontWeight="Black" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="PRINTSHEET" FontSize="18" FontWeight="Black" VerticalAlignment="Center" Foreground="#005088"/>
+                    <TextBlock Text="ProSheets 2.1.2.D" FontSize="18" FontWeight="Light" Foreground="{StaticResource Slate400}" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1" Background="White" BorderBrush="{StaticResource Slate200}" BorderThickness="0,0,0,1" Padding="24,0,0,0">
+            <ListBox x:Name="TopNavMenu" SelectedIndex="0" Background="Transparent" BorderThickness="0" 
+                     ItemContainerStyle="{StaticResource TopNavTabStyle}">
+                <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal"/>
+                    </ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+                <ListBoxItem Content="1. Chọn bản vẽ"/>
+                <ListBoxItem Content="2. Định dạng"/>
+                <ListBoxItem Content="3. Tạo tệp"/>
+            </ListBox>
+        </Border>
+
+        <TabControl Grid.Row="2" Background="Transparent" BorderThickness="0" SelectedIndex="{Binding ElementName=TopNavMenu, Path=SelectedIndex}">
+            <TabControl.ItemContainerStyle>
+                <Style TargetType="TabItem">
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                </Style>
+            </TabControl.ItemContainerStyle>
+
+            <TabItem>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" Background="White" BorderBrush="{StaticResource Slate200}" BorderThickness="0,0,0,1" Padding="16">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Border BorderBrush="{StaticResource Slate200}" BorderThickness="1" CornerRadius="8" Padding="12,8" Width="320">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Path Data="{StaticResource SearchIcon}" Stroke="{StaticResource Slate400}" StrokeThickness="2" Width="16" Height="16" Stretch="Uniform" Margin="0,0,8,0"/>
+                                        <TextBox Text="{Binding SearchTerm, UpdateSourceTrigger=PropertyChanged}" 
+                                                 BorderThickness="0" Background="Transparent" Padding="0" VerticalAlignment="Center" Width="270"/>
+                                    </StackPanel>
+                                </Border>
+                                <ComboBox Width="200" Margin="16,0,0,0" Padding="12,8" Height="36">
+                                    <ComboBoxItem Content="Tất cả Bản vẽ/View" IsSelected="True"/>
+                                    <ComboBoxItem Content="Chỉ Bản vẽ"/>
+                                    <ComboBoxItem Content="Chỉ View"/>
+                                </ComboBox>
+                            </StackPanel>
+
+                            <TextBlock Grid.Column="2" VerticalAlignment="Center" Foreground="{StaticResource Slate500}" FontSize="14">
+                                Đã chọn <Run Text="{Binding SelectedSheetsCount}" FontWeight="Bold" Foreground="{StaticResource Blue600}"/> / <Run Text="{Binding TotalSheetsCount}"/> mục
+                            </TextBlock>
+                        </Grid>
+                    </Border>
+
+                    <DataGrid Grid.Row="1" ItemsSource="{Binding Sheets}" AutoGenerateColumns="False" CanUserAddRows="False">
+                        <DataGrid.Columns>
+                            <DataGridCheckBoxColumn Binding="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Width="70">
+                                <DataGridCheckBoxColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <CheckBox IsChecked="{Binding DataContext.IsAllSelected, RelativeSource={RelativeSource AncestorType=DataGrid}, UpdateSourceTrigger=PropertyChanged}" 
+                      HorizontalAlignment="Center" 
+                      Cursor="Hand"
+                      ToolTip="Chọn/Bỏ chọn tất cả"/>
+                                    </DataTemplate>
+                                </DataGridCheckBoxColumn.HeaderTemplate>
+                            </DataGridCheckBoxColumn>
+
+                            <DataGridTextColumn Header="MÃ SỐ" Binding="{Binding SheetNumber}" IsReadOnly="True" Width="140" FontWeight="Medium"/>
+                            <DataGridTextColumn Header="TÊN BẢN VẼ" Binding="{Binding SheetName}" IsReadOnly="True" Width="2.5*"/>
+                            <DataGridTextColumn Header="PHIÊN BẢN" Binding="{Binding Revision}" IsReadOnly="True" Width="120" Foreground="#94A3B8"/>
+
+                            <DataGridTemplateColumn Header="KÍCH THƯỚC" Width="120">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border Background="{StaticResource Slate100}" CornerRadius="4" Padding="8,4" HorizontalAlignment="Center">
+                                            <TextBlock Text="{Binding PaperSize}" FontSize="12" FontWeight="Bold" Foreground="{StaticResource Slate600}"/>
+                                        </Border>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <DataGridTemplateColumn Header="TÊN TỆP TÙY CHỈNH" Width="2*">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="Nhấp để đặt tên..." FontStyle="Italic" Foreground="{StaticResource Slate300}" VerticalAlignment="Center"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem>
+                <ScrollViewer Padding="24" VerticalScrollBarVisibility="Auto">
+                    <Grid MaxWidth="1250" HorizontalAlignment="Center">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Margin="0,0,6,0">
+                            <GroupBox Width="350" Height="270">
+                                <GroupBox.Header>
+                                    <TextBlock Text="ĐỊNH DẠNG TỆP" FontWeight="Bold" FontSize="12" Foreground="{StaticResource Slate800}"/>
+                                </GroupBox.Header>
+                                <UniformGrid Columns="4" Rows="2" Margin="-6">
+                                    <CheckBox Content="PDF" IsChecked="{Binding IsPdf}" Style="{StaticResource FormatCheckboxStyle}"/>
+                                    <CheckBox Content="DWG" IsChecked="{Binding IsDwg}" Style="{StaticResource FormatCheckboxStyle}"/>
+                                    <CheckBox Content="DGN" IsChecked="{Binding IsDgn}" Style="{StaticResource FormatCheckboxStyle}"/>
+                                    <CheckBox Content="DWF" IsChecked="{Binding IsDwf}" Style="{StaticResource FormatCheckboxStyle}"/>
+                                    <CheckBox Content="NWC" IsChecked="{Binding IsNwc}" Style="{StaticResource FormatCheckboxStyle}"/>
+                                    <CheckBox Content="IFC" IsChecked="{Binding IsIfc}" Style="{StaticResource FormatCheckboxStyle}"/>
+                                    <CheckBox Content="IMG" IsChecked="{Binding IsImg}" Style="{StaticResource FormatCheckboxStyle}"/>
+                                </UniformGrid>
+                            </GroupBox>
+
+                            <GroupBox Margin="12,12,12,0" Width="350" Height="290" Visibility="{Binding IsPdf, Converter={StaticResource BoolToVis}}">
+                                <GroupBox.Header>
+                                    <TextBlock Text="XỬ LÝ ĐỒ HỌA" FontWeight="Bold" FontSize="12" Foreground="{StaticResource Slate800}" />
+                                </GroupBox.Header>
+                                <StackPanel>
+                                    <TextBlock Text="Hidden Line Views:" FontSize="11" FontWeight="Bold" Foreground="{StaticResource Slate400}" Margin="0,0,0,8"/>
+                                    <RadioButton GroupName="HiddenLines" Content="Vector Processing" IsChecked="{Binding IsVectorProcessing}" Margin="0,0,0,8" Foreground="{StaticResource Slate600}"/>
+                                    <RadioButton GroupName="HiddenLines" Content="Raster Processing" IsChecked="{Binding IsRasterProcessing}" Margin="0,0,0,16" Foreground="{StaticResource Slate600}"/>
+
+                                    <TextBlock Text="Raster Quality:" FontSize="11" FontWeight="Bold" Foreground="{StaticResource Slate400}" Margin="0,0,0,8"/>
+                                    <ComboBox Padding="12,8" Margin="0,0,0,16">
+                                        <ComboBoxItem Content="Low" IsSelected="False"/>
+                                        <ComboBoxItem Content="Medium" IsSelected="False"/>
+                                        <ComboBoxItem Content="High" IsSelected="True"/>
+                                        <ComboBoxItem Content="Presentation" IsSelected="False"/>
+                                    </ComboBox>
+
+                                    <TextBlock Text="Colors:" FontSize="11" FontWeight="Bold" Foreground="{StaticResource Slate400}" Margin="0,0,0,8"/>
+                                    <ComboBox Padding="12,8">
+                                        <ComboBoxItem Content="Black Lines" IsSelected="False"/>
+                                        <ComboBoxItem Content="Grayscale" IsSelected="True"/>
+                                        <ComboBoxItem Content="Color" IsSelected="False"/>
+                                    </ComboBox>
+                                </StackPanel>
+                            </GroupBox>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Margin="6,0,6,0">
+                            <GroupBox Width="350" Height="270" Visibility="{Binding IsPdf, Converter={StaticResource BoolToVis}}">
+                                <GroupBox.Header>
+                                    <TextBlock Text="ĐỘ PHÓNG &amp; KHỔ GIẤY" FontWeight="Bold" FontSize="12" Foreground="{StaticResource Slate800}"/>
+                                </GroupBox.Header>
+                                <StackPanel>
+                                    <TextBlock Text="ĐỘ PHÓNG" FontSize="11" FontWeight="Bold" Foreground="{StaticResource Slate400}" Margin="0,0,0,8"/>
+                                    <Border Background="{StaticResource Slate50}" BorderBrush="{StaticResource Slate200}" BorderThickness="1" CornerRadius="8" Padding="12">
+                                        <StackPanel>
+                                            <RadioButton GroupName="ZoomOptions" Content="Fit to page" IsChecked="{Binding IsFitToPage}" Margin="0,0,0,12" Foreground="{StaticResource Slate600}"/>
+                                            <StackPanel Orientation="Horizontal">
+                                                <RadioButton GroupName="ZoomOptions" Content="Zoom:" IsChecked="{Binding IsZoomSize}" VerticalAlignment="Center" Foreground="{StaticResource Slate600}"/>
+                                                <TextBox Width="50" Text="{Binding ZoomPercentage}" Margin="12,0,8,0" Padding="4,4"/>
+                                                <TextBlock Text="% size" VerticalAlignment="Center" Foreground="{StaticResource Slate600}"/>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <TextBlock Text="Hướng giấy (Orientation)" FontSize="11" FontWeight="Bold" Foreground="{StaticResource Slate400}" Margin="0,0,0,8"/>
+                                    <Border Background="{StaticResource Slate50}" BorderBrush="{StaticResource Slate200}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,4">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Grid Width="36" Height="44" Margin="0,0,20,0" VerticalAlignment="Center">
+                                                <Border BorderBrush="{StaticResource Slate700}" BorderThickness="1.5" Background="White"/>
+                                                <Path Data="M 24 0 L 36 12 L 24 12 Z" Fill="White" Stroke="{StaticResource Slate700}" StrokeThickness="1.5" HorizontalAlignment="Right" VerticalAlignment="Top"/>
+                                                <TextBlock Text="A" FontFamily="Georgia" FontWeight="Bold" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource Slate700}" Margin="-2,2,0,0"/>
+                                            </Grid>
+                                            <StackPanel VerticalAlignment="Center">
+                                                <RadioButton GroupName="Orientation" Content="Portrait" IsChecked="{Binding IsPortrait}" Margin="0,0,0,12" Foreground="{StaticResource Slate700}"/>
+                                                <RadioButton GroupName="Orientation" Content="Landscape" IsChecked="{Binding IsLandscape}" Foreground="{StaticResource Slate700}"/>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+                            </GroupBox>
+
+                            <GroupBox Margin="12,12,12,0" Width="350" Height="290" Visibility="{Binding IsPdf, Converter={StaticResource BoolToVis}}">
+                                <GroupBox.Header>
+                                    <TextBlock Text="TÙY CHỌN (OPTIONS)" FontWeight="Bold" FontSize="12" Foreground="{StaticResource Slate800}" />
+                                </GroupBox.Header>
+                                <StackPanel>
+                                    <CheckBox Content="View links in blue (Color prints only)" IsChecked="{Binding ViewLinksInBlue}" Margin="0,0,0,12"/>
+                                    <CheckBox Content="Hide ref/work planes" IsChecked="{Binding HideRefPlanes}" Margin="0,0,0,12"/>
+                                    <CheckBox Content="Hide unreferenced view tags" IsChecked="{Binding HideUnreferencedTags}" Margin="0,0,0,12"/>
+                                    <CheckBox Content="Region edges mask coincident lines" IsChecked="{Binding MaskCoincidentLines}" Margin="0,0,0,12"/>
+                                    <CheckBox Content="Hide scope boxes" IsChecked="{Binding HideScopeBoxes}" Margin="0,0,0,12"/>
+                                    <CheckBox Content="Hide crop boundaries" IsChecked="{Binding HideCropBoundaries}" Margin="0,0,0,12"/>
+                                    <CheckBox Content="Replace halftone with thin lines" IsChecked="{Binding ReplaceHalftoneWithThinLines}" Margin="0,0,0,4"/>
+                                </StackPanel>
+                            </GroupBox>
+
+                            <GroupBox Width="350" Height="270" Margin="12,0,12,0" Visibility="{Binding IsDwg, Converter={StaticResource BoolToVis}}">
+                                <GroupBox.Header>
+                                    <TextBlock Text="THIẾT LẬP DWG (DWG SETUP)" FontWeight="Bold" FontSize="12" Foreground="{StaticResource Slate800}"/>
+                                </GroupBox.Header>
+                                <StackPanel Margin="0,10,0,0">
+                                    <TextBlock Text="Chọn cấu hình xuất DWG từ Revit:" FontSize="12" Foreground="{StaticResource Slate500}" Margin="0,0,0,8"/>
+                                    <ComboBox ItemsSource="{Binding DwgSetups}" 
+                                              SelectedItem="{Binding SelectedDwgSetup}" 
+                                              Height="36" Padding="10,6"
+                                              Background="White" BorderBrush="{StaticResource Slate200}"/>
+
+                                    <Border Background="{StaticResource Blue50}" BorderBrush="{StaticResource Blue200}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,20,0,0">
+                                        <TextBlock Text="*Lưu ý: Các thiết lập chi tiết về Layer, màu sắc, nét in sẽ tuân theo cấu hình này được lấy trực tiếp từ dự án Revit." 
+                                                   FontSize="11" Foreground="{StaticResource Slate600}" TextWrapping="Wrap" LineHeight="18"/>
+                                    </Border>
+                                </StackPanel>
+                            </GroupBox>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2" Margin="6,0,0,0">
+                            <GroupBox Width="350" Height="270" Visibility="{Binding IsPdf, Converter={StaticResource BoolToVis}}">
+                                <GroupBox.Header>
+                                    <TextBlock Text="VỊ TRÍ &amp; ZOOM" FontWeight="Bold" FontSize="12" Foreground="{StaticResource Slate800}"/>
+                                </GroupBox.Header>
+                                <StackPanel>
+                                    <TextBlock Text="CĂN LỀ" FontSize="11" FontWeight="Bold" Foreground="{StaticResource Slate400}" Margin="0,0,0,8"/>
+                                    <Border Background="{StaticResource Slate50}" BorderBrush="{StaticResource Slate200}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,16">
+                                        <StackPanel>
+                                            <RadioButton GroupName="Placement" Content="Center" IsChecked="{Binding IsCenterPlacement}" Margin="0,0,0,8" Foreground="{StaticResource Slate600}"/>
+                                            <RadioButton GroupName="Placement" Content="Offset from corner:" IsChecked="{Binding IsOffsetPlacement}" Margin="0,0,0,12" Foreground="{StaticResource Slate600}"/>
+                                            <Grid Margin="20,0,0,0">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel Grid.Column="0" Orientation="Horizontal">
+                                                    <TextBox Width="50" Text="{Binding OffsetX}" Padding="4,4"/>
+                                                    <TextBlock Text=" x" VerticalAlignment="Center" Margin="4,0,0,0" Foreground="{StaticResource Slate500}"/>
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                                    <TextBox Width="50" Text="{Binding OffsetY}" Padding="4,4"/>
+                                                    <TextBlock Text=" y" VerticalAlignment="Center" Margin="4,0,0,0" Foreground="{StaticResource Slate500}"/>
+                                                </StackPanel>
+                                            </Grid>
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+                            </GroupBox>
+
+                            <GroupBox Background="{StaticResource Blue50}" BorderBrush="{StaticResource Blue200}" BorderThickness="2" Margin="12,12,12,0" Width="350" Height="290">
+                                <GroupBox.Header>
+                                    <TextBlock Text="QUY TẮC TỆP" FontWeight="Bold" FontSize="12" Foreground="{StaticResource Slate800}" />
+                                </GroupBox.Header>
+                                <StackPanel>
+                                    <Border Background="{StaticResource Blue100}" BorderBrush="#93C5FD" BorderThickness="1" CornerRadius="8" Padding="16,12" Margin="0,0,0,12" Cursor="Hand">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <RadioButton GroupName="CombineOptions" Grid.Column="0" IsChecked="True" Margin="0,0,12,0"/>
+                                            <StackPanel Grid.Column="1">
+                                                <TextBlock Text="Tạo các tệp riêng biệt" FontWeight="Bold" Foreground="{StaticResource Blue900}" FontSize="14"/>
+                                                <TextBlock Text="Mỗi bản vẽ một tệp riêng" Foreground="{StaticResource Blue700}" FontSize="12"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+
+                                    <Border Background="White" BorderBrush="{StaticResource Slate200}" BorderThickness="1" CornerRadius="8" Padding="16,12" Margin="0,0,0,16" Cursor="Hand">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <RadioButton GroupName="CombineOptions" IsChecked="{Binding IsCombinePdf}" Grid.Column="0" Margin="0,0,12,0"/>
+                                            <StackPanel Grid.Column="1">
+                                                <TextBlock Text="Gộp thành 1 tệp duy nhất" FontWeight="Bold" Foreground="{StaticResource Slate700}" FontSize="14"/>
+                                                <TextBlock Text="Kết hợp tất cả bản vẽ đã chọn" Foreground="{StaticResource Slate500}" FontSize="12"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                    <Button Content="Cấu trúc tên tệp" Background="{StaticResource Slate900}" Foreground="White" Height="40" Padding="0" Style="{StaticResource RoundedButtonStyle}"/>
+                                </StackPanel>
+                            </GroupBox>
+
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem>
+                <ScrollViewer Padding="32">
+                    <StackPanel MaxWidth="900" HorizontalAlignment="Center">
+
+                        <GroupBox Margin="0,0,0,24">
+                            <GroupBox.Header>
+                                <StackPanel>
+                                    <TextBlock Text="Quy tắc xuất bản" FontWeight="Bold" FontSize="18" Foreground="{StaticResource Slate800}"/>
+                                    <TextBlock Text="Chọn thư mục đích và thiết lập hoàn tất" FontSize="14" Foreground="{StaticResource Slate500}" FontStyle="Italic" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </GroupBox.Header>
+                            <StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Grid.Column="0" Background="{StaticResource Slate50}" BorderBrush="{StaticResource Slate200}" BorderThickness="1" CornerRadius="12" Margin="0,0,12,0" Padding="16,0">
+                                        <Grid>
+                                            <TextBox Text="{Binding ExportPath, UpdateSourceTrigger=PropertyChanged}" FontFamily="Consolas" FontSize="14" BorderThickness="0" Background="Transparent" VerticalAlignment="Center"/>
+                                            <Path Data="{StaticResource FolderIcon}" Stroke="{StaticResource Slate400}" StrokeThickness="2" Width="20" Height="20" Stretch="Uniform" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                        </Grid>
+                                    </Border>
+                                    <Button Grid.Column="1" Command="{Binding BrowseFolderCommand}" Content="Duyệt..." Background="{StaticResource Blue600}" Foreground="White" Height="50" Width="120" Padding="0" Style="{StaticResource RoundedButtonStyle}">
+                                        <Button.Effect>
+                                            <DropShadowEffect BlurRadius="10" Opacity="0.3" Color="#2563EB" ShadowDepth="4"/>
+                                        </Button.Effect>
+                                    </Button>
+                                </Grid>
+                                <StackPanel Orientation="Horizontal" Margin="0,20,0,0">
+                                    <CheckBox Content="Lưu tất cả trong cùng một thư mục" IsChecked="True" Margin="0,0,32,0"/>
+                                    <CheckBox Content="Tự động phân loại theo định dạng" Foreground="{StaticResource Slate400}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </GroupBox>
+
+                        <GroupBox Margin="0,0,0,24">
+                            <GroupBox.Header>
+                                <Grid>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Border Background="{StaticResource Emerald50}" CornerRadius="8" Padding="8" Margin="0,0,12,0">
+                                            <Path Data="{StaticResource CheckCircleIcon}" Stroke="{StaticResource Emerald500}" StrokeThickness="2" Width="20" Height="20" Stretch="Uniform"/>
+                                        </Border>
+                                        <StackPanel>
+                                            <TextBlock Text="Tiến trình xử lý" FontWeight="Bold" FontSize="14" Foreground="{StaticResource Slate800}"/>
+                                            <TextBlock Text="{Binding ProgressStatus}" FontSize="12" Foreground="{StaticResource Slate500}"/>
+                                        </StackPanel>
+                                    </StackPanel>
+
+                                    <TextBlock Text="{Binding ProgressPercentage}" FontWeight="Black" FontSize="28" Foreground="{StaticResource Slate800}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                </Grid>
+                            </GroupBox.Header>
+
+                            <ProgressBar Height="12" Minimum="0" Maximum="100" Value="{Binding ProgressValue}" Background="{StaticResource Slate100}" BorderThickness="0">
+                                <ProgressBar.Foreground>
+                                    <SolidColorBrush Color="#10B981"/>
+                                </ProgressBar.Foreground>
+                            </ProgressBar>
+                        </GroupBox>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+
+        <Border Grid.Row="3" Background="White" BorderBrush="{StaticResource Slate200}" BorderThickness="0,1,0,0" Padding="24,0">
+            <Grid>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="TRẠNG THÁI HỆ THỐNG" FontSize="10" FontWeight="Black" Foreground="{StaticResource Slate400}" />
+                    <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                        <Ellipse Width="8" Height="8" Fill="{StaticResource Emerald500}" Margin="0,0,8,0"/>
+                        <TextBlock Text="Đã sẵn sàng" FontSize="12" FontWeight="Bold" Foreground="{StaticResource Slate600}"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+
+                    <Button Click="BtnBack_Click" Content="Quay lại" Width="110" Height="44" Background="White" BorderBrush="{StaticResource Slate200}" Padding="0" Foreground="{StaticResource Slate600}" Margin="0,0,16,0">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource RoundedButtonStyle}">
+                                <Setter Property="Visibility" Value="Visible"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ElementName=TopNavMenu, Path=SelectedIndex}" Value="0">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+
+                    <Button Click="BtnNext_Click" Content="Tiếp tục" Width="140" Height="44" Background="{StaticResource Slate900}" BorderThickness="0" Padding="0" Foreground="White" Margin="0,0,16,0">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource RoundedButtonStyle}">
+                                <Setter Property="Visibility" Value="Visible"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ElementName=TopNavMenu, Path=SelectedIndex}" Value="2">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                        <Button.Effect>
+                            <DropShadowEffect BlurRadius="10" Opacity="0.2" ShadowDepth="4"/>
+                        </Button.Effect>
+                    </Button>
+
+                    <Button Command="{Binding ExportCommand}" Width="220" Height="44" Background="#005088" BorderThickness="0" Padding="0">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource RoundedButtonStyle}">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ElementName=TopNavMenu, Path=SelectedIndex}" Value="2">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                        <Button.Effect>
+                            <DropShadowEffect BlurRadius="12" Opacity="0.4" Color="#2563EB" ShadowDepth="4"/>
+                        </Button.Effect>
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="{StaticResource DownloadIcon}" Stroke="White" StrokeThickness="2" Width="18" Height="18" Stretch="Uniform" Margin="0,0,8,0"/>
+                            <TextBlock Text="BẮT ĐẦU XUẤT BẢN" Foreground="White" FontWeight="Black" FontSize="14" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

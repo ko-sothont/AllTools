@@ -1,0 +1,14 @@
+<RevitAddIns>
+    <AddIn Type="Application">
+        <Name>RevitAddIn1</Name>
+        <Assembly>RevitAddIn1\RevitAddIn1.dll</Assembly>
+        <AddInId>BFADD98B-6920-422A-B90D-95674721E17E</AddInId>
+        <FullClassName>RevitAddIn1.Application</FullClassName>
+        <VendorId>Development</VendorId>
+        <VendorDescription></VendorDescription>
+    </AddIn>
+    <ManifestSettings>
+        <UseRevitContext>False</UseRevitContext>
+        <ContextName>RevitAddIn1</ContextName>
+    </ManifestSettings>
+</RevitAddIns>

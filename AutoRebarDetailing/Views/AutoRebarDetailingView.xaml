@@ -1,0 +1,57 @@
+<Window x:Class="AutoRebarDetailing.Views.AutoRebarDetailingView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Auto Rebar Detailing" Height="550" Width="450"
+        WindowStartupLocation="CenterScreen" Background="#F5F5F5">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,15">
+            <TextBlock Text="REBAR ASSEMBLY DETAILING" Foreground="#005088" FontSize="20" FontWeight="ExtraBold"/>
+            <TextBlock Text="Tự động tạo detail cho rebar" FontSize="13" Foreground="#64748B" Margin="2,2,0,0"/>
+
+            <Border Background="White" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="4" Padding="10" Margin="0,10,0,0">
+                <CheckBox Content="Tự động gắn Rebar Tag" IsChecked="{Binding CreateTag}" Foreground="#333333" FontWeight="Bold"/>
+            </Border>
+
+            <CheckBox Content="Chọn tất cả thép trong Assembly" IsChecked="{Binding SelectAll}" Foreground="#475569" Margin="0,10,0,0"/>
+        </StackPanel>
+
+        <ListBox Grid.Row="1" ItemsSource="{Binding Rebars}" Background="White" BorderBrush="#CBD5E1" BorderThickness="1">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="#E2E8F0" BorderThickness="0,0,0,1" Padding="5">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <CheckBox IsChecked="{Binding IsSelected}" VerticalAlignment="Center"/>
+
+                            <TextBlock Grid.Column="1" Text="{Binding RebarNumber, StringFormat='Số hiệu: {0}'}" Foreground="#333333" FontWeight="Medium" Margin="10,0" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="2" Text="{Binding ShapeName}" Foreground="#64748B" FontStyle="Italic" VerticalAlignment="Center"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+            <TextBlock Text="{Binding SummaryText}" Foreground="#005088" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,20,0"/>
+
+            <Button Content="PLACE DETAILS" Command="{Binding SubmitCommand}" Width="120" Height="35" Background="#F1F5F9" FontWeight="Bold">
+                <Button.Resources>
+                    <Style TargetType="Border">
+                        <Setter Property="CornerRadius" Value="6"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+        </StackPanel>
+    </Grid>
+</Window>

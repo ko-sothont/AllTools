@@ -1,0 +1,58 @@
+<Window x:Class="RebarDim.Views.RebarDimView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Auto Rebar Dim" Height="250" Width="320"
+        WindowStartupLocation="CenterScreen"
+        Topmost="True" Background="#F5F5F5">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,20">
+            <TextBlock Text="REBAR DIM" 
+                       Foreground="#005088" 
+                       FontSize="18" 
+                       FontWeight="ExtraBold"/>
+            <TextBlock Text="Tự động dim và tách lớp Cột, Dầm, Sàn" 
+                       FontSize="12" 
+                       Foreground="#64748B" 
+                       Margin="2,2,0,0"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" VerticalAlignment="Center">
+
+            <Button Content="QUÉT CHỌN DIM CỘT" 
+                    Command="{Binding ExecuteColumnDimCommand}" 
+                    Height="42"
+                    FontSize="13" 
+                    FontWeight="Bold"
+                    Background="#F1F5F9"
+                    Foreground="#333333"
+                    Margin="0,0,0,12">
+                <Button.Resources>
+                    <Style TargetType="Border">
+                        <Setter Property="CornerRadius" Value="6"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+
+            <Button Content="QUÉT CHỌN DIM DẦM" 
+                    Command="{Binding ExecuteBeamDimCommand}" 
+                    Height="42"
+                    FontSize="13" 
+                    FontWeight="Bold"
+                    Background="#F1F5F9"
+                    Foreground="#333333">
+                <Button.Resources>
+                    <Style TargetType="Border">
+                        <Setter Property="CornerRadius" Value="6"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,14 @@
+<RevitAddIns>
+    <AddIn Type="Application">
+        <Name>BIMViewClassifier</Name>
+        <Assembly>BIMViewClassifier\BIMViewClassifier.dll</Assembly>
+        <AddInId>BFD5FDC7-B81E-48E4-B223-7B166477E574</AddInId>
+        <FullClassName>BIMViewClassifier.Application</FullClassName>
+        <VendorId>Development</VendorId>
+        <VendorDescription></VendorDescription>
+    </AddIn>
+    <ManifestSettings>
+        <UseRevitContext>False</UseRevitContext>
+        <ContextName>BIMViewClassifier</ContextName>
+    </ManifestSettings>
+</RevitAddIns>

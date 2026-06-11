@@ -1,0 +1,14 @@
+<RevitAddIns>
+    <AddIn Type="Application">
+        <Name>PrintSheet</Name>
+        <Assembly>PrintSheet\PrintSheet.dll</Assembly>
+        <AddInId>21DE0891-97C0-45D0-9C64-9F8DC57F39A3</AddInId>
+        <FullClassName>PrintSheet.Application</FullClassName>
+        <VendorId>Development</VendorId>
+        <VendorDescription></VendorDescription>
+    </AddIn>
+    <ManifestSettings>
+        <UseRevitContext>False</UseRevitContext>
+        <ContextName>PrintSheet</ContextName>
+    </ManifestSettings>
+</RevitAddIns>

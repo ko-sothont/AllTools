@@ -1,0 +1,80 @@
+﻿<UserControl x:Class="BIMTreeManager.Views.Components.ParameterDataGrid"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:dgx="clr-namespace:DataGridExtensions;assembly=DataGridExtensions">
+
+    <UserControl.Resources>
+        <ControlTemplate x:Key="MultipleChoiceFilterTemplate">
+            <dgx:MultipleChoiceFilter />
+        </ControlTemplate>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Margin="0,0,0,10" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="4" Background="White" Padding="5">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="🔍 Tìm kiếm:" VerticalAlignment="Center" Margin="5,0,10,0" Foreground="#64748B"/>
+                <TextBox Width="250" Padding="5,2" BorderThickness="0" Background="Transparent" 
+                         VerticalContentAlignment="Center"
+                         Text="{Binding SearchKeyword, UpdateSourceTrigger=PropertyChanged}"/>
+            </StackPanel>
+        </Border>
+
+        <DataGrid x:Name="MainDataGrid" Grid.Row="1" ItemsSource="{Binding Elements}" 
+                  AutoGenerateColumns="False" 
+                  CanUserAddRows="False"
+                  SelectionMode="Extended" 
+                  SelectionUnit="FullRow"
+                  SelectionChanged="MainDataGrid_SelectionChanged"
+                  Background="Transparent"
+                  BorderThickness="1" BorderBrush="#E2E8F0"
+                  HeadersVisibility="Column"
+                  RowBackground="White" AlternatingRowBackground="#F8FAFC"
+                  GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#E2E8F0"
+                  dgx:DataGridFilter.IsAutoFilterEnabled="True">
+
+            <DataGrid.ColumnHeaderStyle>
+                <Style TargetType="DataGridColumnHeader">
+                    <Setter Property="Background" Value="#F8FAFC"/>
+                    <Setter Property="Foreground" Value="#1E293B"/>
+                    <Setter Property="FontWeight" Value="SemiBold"/>
+                    <Setter Property="Padding" Value="10,8"/>
+                    <Setter Property="BorderThickness" Value="0,0,1,1"/>
+                    <Setter Property="BorderBrush" Value="#E2E8F0"/>
+                </Style>
+            </DataGrid.ColumnHeaderStyle>
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Element ID" Binding="{Binding Id}" IsReadOnly="True" Width="Auto"
+                                    dgx:DataGridFilterColumn.Template="{StaticResource MultipleChoiceFilterTemplate}"/>
+
+                <DataGridTextColumn Header="Category" Binding="{Binding CategoryName}" IsReadOnly="True" Width="Auto"
+                                    dgx:DataGridFilterColumn.Template="{StaticResource MultipleChoiceFilterTemplate}"/>
+
+                <DataGridTextColumn Header="Family" Binding="{Binding FamilyName}" IsReadOnly="True" Width="Auto"
+                                    dgx:DataGridFilterColumn.Template="{StaticResource MultipleChoiceFilterTemplate}"/>
+
+                <DataGridTextColumn Header="Tên (Element Name)" Binding="{Binding ElementName}" Width="*"
+                                    dgx:DataGridFilterColumn.Template="{StaticResource MultipleChoiceFilterTemplate}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button Content="+ Thêm Parameter" 
+                    Command="{Binding AddParameterCommand}"
+                    Background="#005088" Foreground="White" FontWeight="SemiBold"
+                    Padding="15,8" BorderThickness="0" Cursor="Hand">
+                <Button.Resources>
+                    <Style TargetType="Border">
+                        <Setter Property="CornerRadius" Value="4"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+        </StackPanel>
+    </Grid>
+</UserControl>

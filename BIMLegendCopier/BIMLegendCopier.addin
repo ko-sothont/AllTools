@@ -1,0 +1,14 @@
+<RevitAddIns>
+    <AddIn Type="Application">
+        <Name>BIMLegendCopier</Name>
+        <Assembly>BIMLegendCopier\BIMLegendCopier.dll</Assembly>
+        <AddInId>2F5380D8-63A2-4F39-A911-8A433FE632D8</AddInId>
+        <FullClassName>BIMLegendCopier.Application</FullClassName>
+        <VendorId>Development</VendorId>
+        <VendorDescription></VendorDescription>
+    </AddIn>
+    <ManifestSettings>
+        <UseRevitContext>False</UseRevitContext>
+        <ContextName>BIMLegendCopier</ContextName>
+    </ManifestSettings>
+</RevitAddIns>

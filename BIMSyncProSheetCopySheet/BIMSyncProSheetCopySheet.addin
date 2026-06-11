@@ -1,0 +1,14 @@
+<RevitAddIns>
+	<AddIn Type="Application">
+		<Name>BIMSyncProSheetCopy</Name>
+		<Assembly>BIMSyncProSheetCopy\BIMSyncProSheetCopy.dll</Assembly>
+		<AddInId>A7FCD4E4-0145-4C30-BD22-99E0981A0563</AddInId>
+		<FullClassName>BIMSyncProSheetCopySheet.Application</FullClassName>
+		<VendorId>Development</VendorId>
+		<VendorDescription></VendorDescription>
+	</AddIn>
+	<ManifestSettings>
+		<UseRevitContext>False</UseRevitContext>
+		<ContextName>BIMSyncProSheetCopy</ContextName>
+	</ManifestSettings>
+</RevitAddIns>

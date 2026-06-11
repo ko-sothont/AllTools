@@ -1,0 +1,14 @@
+<RevitAddIns>
+    <AddIn Type="Application">
+        <Name>TypeDistributor</Name>
+        <Assembly>TypeDistributor\TypeDistributor.dll</Assembly>
+        <AddInId>7645264D-23D4-4CCA-9396-D598C26196D9</AddInId>
+        <FullClassName>TypeDistributor.Application</FullClassName>
+        <VendorId>Development</VendorId>
+        <VendorDescription></VendorDescription>
+    </AddIn>
+    <ManifestSettings>
+        <UseRevitContext>False</UseRevitContext>
+        <ContextName>TypeDistributor</ContextName>
+    </ManifestSettings>
+</RevitAddIns>

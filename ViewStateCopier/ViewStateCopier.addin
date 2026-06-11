@@ -1,0 +1,14 @@
+<RevitAddIns>
+    <AddIn Type="Application">
+        <Name>ViewStateCopier</Name>
+        <Assembly>ViewStateCopier\ViewStateCopier.dll</Assembly>
+        <AddInId>1203AB54-BDBB-4D8E-A7CE-02C3DF5254AC</AddInId>
+        <FullClassName>ViewStateCopier.Application</FullClassName>
+        <VendorId>Development</VendorId>
+        <VendorDescription></VendorDescription>
+    </AddIn>
+    <ManifestSettings>
+        <UseRevitContext>False</UseRevitContext>
+        <ContextName>ViewStateCopier</ContextName>
+    </ManifestSettings>
+</RevitAddIns>

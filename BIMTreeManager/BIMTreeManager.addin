@@ -1,0 +1,14 @@
+<RevitAddIns>
+    <AddIn Type="Application">
+        <Name>BIMTreeManager</Name>
+        <Assembly>C:\Users\COM 0013\source\repos\PrintSheet\BIMTreeManager\bin\Release.R24\BIMTreeManager.dll</Assembly>
+        <AddInId>841B840E-A3AD-47A9-8815-722B7DB2E480</AddInId>
+        <FullClassName>BIMTreeManager.Application</FullClassName>
+        <VendorId>Development</VendorId>
+        <VendorDescription></VendorDescription>
+    </AddIn>
+    <ManifestSettings>
+        <UseRevitContext>False</UseRevitContext>
+        <ContextName>BIMTreeManager</ContextName>
+    </ManifestSettings>
+</RevitAddIns>

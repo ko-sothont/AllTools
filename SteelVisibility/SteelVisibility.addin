@@ -1,0 +1,14 @@
+<RevitAddIns>
+    <AddIn Type="Application">
+        <Name>SteelVisibility</Name>
+        <Assembly>SteelVisibility\SteelVisibility.dll</Assembly>
+        <AddInId>35A9FF1D-99A3-4EBB-AD97-20BEF30A0834</AddInId>
+        <FullClassName>SteelVisibility.Application</FullClassName>
+        <VendorId>Development</VendorId>
+        <VendorDescription></VendorDescription>
+    </AddIn>
+    <ManifestSettings>
+        <UseRevitContext>False</UseRevitContext>
+        <ContextName>SteelVisibility</ContextName>
+    </ManifestSettings>
+</RevitAddIns>

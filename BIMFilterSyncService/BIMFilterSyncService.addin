@@ -1,0 +1,14 @@
+<RevitAddIns>
+    <AddIn Type="Application">
+        <Name>BIMFilterSyncService</Name>
+        <Assembly>BIMFilterSyncService\BIMFilterSyncService.dll</Assembly>
+        <AddInId>681936E4-820A-475C-A5BC-AB416778FA81</AddInId>
+        <FullClassName>BIMFilterSyncService.Application</FullClassName>
+        <VendorId>Development</VendorId>
+        <VendorDescription></VendorDescription>
+    </AddIn>
+    <ManifestSettings>
+        <UseRevitContext>False</UseRevitContext>
+        <ContextName>BIMFilterSyncService</ContextName>
+    </ManifestSettings>
+</RevitAddIns>
